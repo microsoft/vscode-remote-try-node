@@ -42,7 +42,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 ### Toolchain
 
-This sample's development container uses Node.js 26 on Debian 13 (Trixie), Express 5, and ESLint 10.
+This sample's development container uses Node.js 26 and npm 11.21.3 on Debian 13 (Trixie), Express 5, and ESLint 10.
 For local development, use Node.js 24.23.0 or newer and npm 11.21.3 or newer. Run `nvm use` to select the minimum supported Node.js version, then run `npm ci --ignore-scripts` to install the locked dependencies.
 Run `npm run lint` to check the code and `npm start` to start the sample.
 ESLint uses the flat configuration in [eslint.config.mjs](eslint.config.mjs).
