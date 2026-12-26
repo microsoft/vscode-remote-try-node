@@ -33,7 +33,7 @@
 	},
 
 	// Upgrade npm outside the workspace before package.json enforces devEngines.
-	"onCreateCommand": "cd /tmp && sudo npm install --global --prefix /usr/local/share/nvm/current npm@11.21.3 --ignore-scripts --no-audit --no-fund",
+	"onCreateCommand": "cd /tmp && sudo npm install --global --prefix /usr/local/share/npm-global npm@11.21.3 --ignore-scripts --no-audit --no-fund",
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": "npm ci --ignore-scripts"
