@@ -1,0 +1,47 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dev-container:
+    name: Dev Container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and validate Dev Container
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          runCmd: |
+            set -euo pipefail
+            node --version
+            npm --version
+            npm run lint
+
+            node server.js > /tmp/server.log 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+            response=
+            for _ in $(seq 1 30); do
+              if response="$(curl --fail --silent http://127.0.0.1:3000/)"; then
+                break
+              fi
+              sleep 1
+            done
+
+            if [ "$response" != "Hello remote world!" ]; then
+              cat /tmp/server.log
+              exit 1
+            fi
